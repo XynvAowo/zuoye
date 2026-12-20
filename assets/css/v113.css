@@ -1,0 +1,93 @@
+/* ============================================================
+   FAB / V11.3 — final override layer
+   1. 3D observation space uses the same neutral blue-black family
+   2. object directory blends into the darkroom with no colour plates
+   3. explicit, visible renderer-failure state (never a silent blank)
+   ============================================================ */
+:root{
+  --bg-primary:#080B12;
+  --bg-secondary:#0D1420;
+  --bg-tertiary:#121C2A;
+  --panel-primary:#141F2D;
+  --panel-secondary:#182433;
+  --border-primary:rgba(150,180,215,.18);
+  --border-secondary:rgba(150,180,215,.10);
+  --text-primary:#F0F4FA;
+  --text-secondary:#D5DFEA;
+  --text-muted:#A6B5C7;
+  --text-interactive:#EAFBFF;
+  --accent-cyan:#67DCE5;
+  --accent-blue:#638BFF;
+  --accent-purple:#A38BFF;
+  --accent-warm:#D5A477;
+}
+
+/* ---- stable geometry for the central WebGL stage ---- */
+.v8-term-stage,.v91-term{background:#0D1420!important}
+#v8-stage,#v8-mount{background:transparent!important;min-width:0;min-height:0}
+#v8-mount{width:100%;height:100%}
+#v8-mount:empty::after{
+  content:"MODEL / REQUESTING…";position:absolute;inset:0;display:grid;place-items:center;
+  font:10px var(--v8-font-m);letter-spacing:.28em;color:var(--text-muted);
+}
+.v8-term.loading-model #v8-mount:empty::after{content:"MODEL / LOADING GLB…";color:var(--accent-cyan)}
+.v8-canvas{display:block;width:100%;height:100%;background:transparent!important}
+
+/* ---- renderer failure must be legible, never an empty hole ---- */
+.v11-loader-error{background:rgba(8,11,18,.96)!important;border:1px solid rgba(150,180,215,.22)!important}
+.v11-loader-error .v10-le-body{color:var(--text-secondary)!important}
+.v11-loader-error button,.v11-loader-error a{color:var(--text-interactive)!important}
+
+/* ---- top artefact directory: one dark surface, cool states ---- */
+.v91-switch-strip{background:#0B111B!important}
+.v91-switch-item{
+  background:transparent!important;
+  border:1px solid transparent!important;
+  color:var(--text-muted)!important;
+}
+.v91-switch-item .n,.v91-switch-item .en{color:var(--text-muted)!important}
+.v91-switch-item:hover{background:rgba(103,220,229,.04)!important;color:var(--text-secondary)!important}
+.v91-switch-item.on{
+  background:rgba(103,220,229,.08)!important;
+  border-color:rgba(103,220,229,.42)!important;
+  box-shadow:inset 0 -2px 0 var(--accent-cyan)!important;
+  color:var(--text-interactive)!important;
+}
+.v91-switch-item.on .n{color:var(--accent-cyan)!important}
+.v91-switch-item .dot.done{background:var(--accent-cyan)!important}
+.v91-switch-all{background:transparent!important;color:var(--text-muted)!important}
+.v91-switch-all:hover{background:rgba(103,220,229,.04)!important}
+
+/* ---- object index: no independent colour plate behind any item ---- */
+.v91-object-index{background:rgba(8,11,18,.88)!important}
+.v91-oi-inner{background:#0B111B!important;border-color:var(--border-primary)!important}
+.v91-oi-head,.v91-oi-foot{color:var(--text-muted)!important;border-color:var(--border-secondary)!important}
+.v91-oi-grid{background:var(--border-secondary)!important;gap:1px}
+.v91-oi-card{
+  background:transparent!important;
+  border:1px solid rgba(150,180,215,.14)!important;
+  color:var(--text-secondary)!important;
+}
+.v91-oi-card:hover{background:rgba(103,220,229,.04)!important;border-color:rgba(103,220,229,.24)!important}
+.v91-oi-card.on{background:rgba(103,220,229,.08)!important;border-color:rgba(103,220,229,.42)!important}
+.v91-oi-card.on::before{background:var(--accent-cyan)!important}
+.v91-oi-card.on .oi-num,.v91-oi-card.on .oi-name{color:var(--text-interactive)!important}
+.v91-oi-num{color:var(--text-muted)!important}
+.v91-oi-en,.v91-oi-meta,.v91-oi-status{color:var(--text-muted)!important}
+.v91-oi-preview{
+  background:transparent!important;
+  opacity:.78!important;
+  filter:none!important;
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+  overflow:hidden;
+}
+.v91-oi-preview::after{
+  background:linear-gradient(180deg,transparent 58%,rgba(11,17,27,.28))!important;
+}
+.v91-oi-preview img{
+  display:block;width:100%;height:100%;object-fit:contain!important;
+  background:transparent!important;opacity:.94!important;
+  filter:none!important;mix-blend-mode:normal!important;
+}
+.v91-oi-card:hover .v91-oi-preview,.v91-oi-card.on .v91-oi-preview{opacity:1!important}

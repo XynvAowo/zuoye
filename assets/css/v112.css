@@ -1,0 +1,227 @@
+/* ============================================================
+   FAB / V11.2 — READABLE SIGNAL SYSTEM
+   Final override layer. Fixes dark-on-dark legacy text, remaining
+   green/warm UI backgrounds and low-opacity labels without touching
+   the real 3D model materials.
+
+   Loaded after v111.css. No earlier stylesheet is removed.
+   ============================================================ */
+:root{
+  /* Canonical surfaces */
+  --bg-primary:#080B12;
+  --bg-secondary:#0D1420;
+  --bg-tertiary:#121C2A;
+  --panel-primary:#141F2D;
+  --panel-secondary:#182433;
+  --border-primary:rgba(150,180,215,.18);
+  --border-secondary:rgba(150,180,215,.10);
+
+  /* Canonical type ramp */
+  --text-primary:#F0F4FA;
+  --text-secondary:#D5DFEA;
+  --text-muted:#A6B5C7;
+  --text-faint:#8293A8;
+  --text-disabled:#7C8DA3;
+  --text-interactive:#EAFBFF;
+
+  /* Canonical accents */
+  --accent-cyan:#67DCE5;
+  --accent-blue:#638BFF;
+  --accent-purple:#A38BFF;
+  --accent-warm:#D5A477;
+
+  /* Remap legacy tokens so old selectors inherit the same ramp */
+  --fab-void:var(--bg-primary); --fab-deep:var(--bg-secondary);
+  --fab-panel:var(--panel-primary); --fab-panel2:var(--panel-secondary);
+  --fab-text:var(--text-primary); --fab-mute:var(--text-muted); --fab-faint:var(--text-faint);
+  --fab-line:var(--border-primary); --fab-line-soft:var(--border-secondary);
+  --v11-ink:var(--text-primary); --v11-mute:var(--text-muted); --v11-faint:var(--text-faint);
+  --v102-ink:var(--text-primary); --v102-mute:var(--text-muted);
+  --v8-cream:var(--text-primary); --v8-beige:var(--text-muted); --v8-umber:var(--text-faint);
+  --v4-ink:var(--text-primary); --v4-charcoal:var(--text-muted); --v4-steel:var(--text-faint);
+  --p-ink:var(--text-primary); --p-dark:var(--bg-primary);
+  --ink:var(--text-primary); --paper:var(--bg-primary);
+  --paper-2:var(--bg-secondary); --paper-3:var(--bg-tertiary);
+  --steel:var(--text-muted); --slate:var(--text-muted); --mist:var(--text-primary);
+  --moss:var(--accent-cyan); --ice:var(--accent-purple);
+  --line:var(--border-primary); --line-soft:var(--border-secondary);
+  --line-cyan:rgba(103,220,229,.42);
+  --hair:var(--border-primary); --hair-2:rgba(150,180,215,.28);
+}
+
+/* ------------------------------------------------ GLOBAL SURFACES */
+html,body,.frame,.page-host,.page,.v8-page{
+  background:var(--bg-primary)!important;
+  color:var(--text-secondary);
+}
+body[data-route] .frame{background:var(--bg-primary)!important}
+body .sidebar,body .topbar,body .bottombar,
+body.v8-chrome .sidebar,body.v8-chrome .topbar,body.v8-chrome .bottombar,
+body.final-warm .sidebar,body.final-warm .topbar,body.final-warm .bottombar{
+  background:linear-gradient(180deg,var(--panel-primary),var(--bg-secondary))!important;
+  color:var(--text-secondary)!important;
+  border-color:var(--border-primary)!important;
+}
+.ambient{background:var(--bg-primary)!important}
+.ambient-glow-a{background:radial-gradient(circle at 22% 26%,rgba(99,139,255,.10),transparent 62%)!important}
+.ambient-glow-b{background:radial-gradient(circle at 78% 74%,rgba(163,139,255,.08),transparent 66%)!important}
+
+/* ------------------------------------------------ TYPE RAMP */
+.page-host h1,.page-host h2,.page-host h3,.page-host h4,
+.page-host .title,.page-host .kicker,.page-host .section-title,
+.v4-title,.v4-title-cn,.v4-final-line,.v8-archive-mast h1,.v8-final-hero h1,
+.report-title,.v11-farewell-copy p,.v11-np-body p{
+  color:var(--text-primary)!important;
+}
+.page-host p,.page-host li,.page-host label,.page-host textarea,
+.page-host .body,.page-host .desc,.page-host .text,.page-host .answer,
+.v8-fsec .body,.fa-body,.t-body p,.nc-row p,.v5-line,.v5-line.small,
+.v5-choice,.v5-input textarea,.v5-action,.v5-log-row p,.v5-chapter-excerpt p{
+  color:var(--text-secondary)!important;
+}
+
+/* Legacy light-paper text that was never migrated to the dark palette. */
+.lead,.poster-body p,.home-bottom p,.arch-row-main p,
+.ex-review p,.ex-block p,.osd-desc,.op-block p,.insight-body,
+.alt-detail p,.report-doc-intro,.entry-question,
+.v10-archive-lead,.v10-archive-lead p,.v10-ac-meta,.v10-ac-head span,
+.v10-ac-foot,.v9-fn-empty,.v9-fn-themes,.v9-fn-stat span,
+.v8-archive-note,.v8-mission-stats span,.v8-cta-foot,.v8-nova-task,
+.v8-artifact-card .en,.v8-table-row .c-title span,.v8-table-row .c-mat,
+.v8-fcard .q,.v8-idx-head,.v8-idx-item,.v8-idx-foot,
+.v8-stage-hud,.v8-stage-coord,.v8-sheet-crumb,.v8-sheet-en,
+.v8-spec-row .k,.v8-console-left .lbl,.v8-console-left .count,
+.v8-v-name span,.v8-shortcuts,.v8-pref i,.v8-index-group .en,
+.v101-more-keys,.nav-item.active .nav-index,.nav-item.active .nav-name i,
+.v8-index-row .st,.v8-lens-bar .pg,.v8-lens-nova-foot,
+.v8-lens-log-row .x,.v8-lens-progress,.v8-archive-progress,
+.v9-start-date,.v9-start-foot,.v9-start-foot .coords,
+.v91-cover-nav,.v91-cover-nav .live,.v91-cover-kicker,.v91-cover-line,
+.v91-cover-line span,.v91-cover-caption,.v91-cover-caption span,
+.v91-cover-scroll,.v91-cover-replay,.v91-cover-index,.v91-cover-tail .tail-inner,
+.v91-switch-item,.v91-switch-item .n,.v91-switch-item .en,
+.v91-oi-foot,.v91-oi-card,.v91-oi-en,.v91-oi-meta,.v91-oi-status,
+.v11-cover-meta,.v11-cover-meta span,.v11-conn-lattice b,
+.v11-stages,.v11-stage,.v11-stages-status,.v11-np-kicker,.fw-sign,
+.sl-mid-label,.obs-slider-hint span,.v8-fsec .body{
+  color:var(--text-muted)!important;
+  opacity:1!important;
+}
+
+/* Decorative numbers and hairline labels stay quiet but readable. */
+.section-index,.alt-num,.ex-ghost,.v91-oi-num,.v91-switch-all,
+.v10-nova-glyph,.v11-apparatus-index .ai,.v11-stage .n,.v11-stage .mark{
+  color:var(--text-faint)!important;
+  opacity:.9!important;
+}
+
+/* Interactive text keeps a clear contrast in every state. */
+button,.v8-choice-btn,.v101-tool,.v8-term-btn,.v11-stage,
+.v11-cue-actions button,.v11-np-foot button,.v10-le-actions button,
+.v10-le-actions a,.v91-switch-item,.v91-oi-card{
+  color:var(--text-interactive)!important;
+}
+button:hover,.v8-choice-btn:hover,.v101-tool:hover,.v8-term-btn:hover,
+.v11-stage:hover,.v11-cue-actions button:hover,.v11-np-foot button:hover,
+.v91-switch-item:hover,.v91-oi-card:hover{
+  color:var(--text-primary)!important;
+}
+button:disabled,button[aria-disabled="true"],.v8-choice-btn:disabled,
+.v101-tool:disabled,.v8-term-btn:disabled{
+  color:var(--text-disabled)!important;
+  opacity:.7!important;
+}
+.v8-choice-btn.on,.v101-tool.on,.v8-term-btn.on,.v11-stage.current,
+.v91-switch-item.on,.v91-oi-card.on{
+  color:var(--text-interactive)!important;
+}
+/* Solid cyan/blue call-to-action fills keep dark ink for readability. */
+.btn-primary,.btn-primary:hover,.v9-btn-primary,.v9-btn-primary:hover,
+.v4-action.primary,.v4-action.primary:hover,.v5-action.primary,.v5-action.primary:hover,
+.v10-le-actions button:hover,.v10-le-actions a:hover{
+  color:var(--bg-primary)!important;
+}
+.btn-primary,.v4-action.primary,.v5-action.primary{
+  background:linear-gradient(90deg,var(--accent-cyan),var(--accent-blue))!important;
+  border-color:var(--accent-cyan)!important;
+}
+.btn-primary:hover,.v4-action.primary:hover,.v5-action.primary:hover{
+  background:linear-gradient(90deg,var(--text-secondary),var(--accent-cyan))!important;
+}
+.btn-primary:disabled,.btn-primary[aria-disabled="true"]{
+  background:var(--bg-tertiary)!important;
+  border-color:var(--border-primary)!important;
+  color:var(--text-disabled)!important;
+  opacity:1!important;
+}
+.v102-cover-rail,.v102-cover-rail span{
+  color:var(--text-muted)!important;
+  opacity:1!important;
+}
+.oc-rail-item.active,.oc-rail-item.active .ocr-name,
+.oc-rail-item.active .ocr-name b,.oc-rail-item.active .ocr-name i,
+.oc-rail-item.active .ocr-num,
+.ot-node.active,.ot-node.active .ot-name{
+  color:var(--text-interactive)!important;
+  opacity:1!important;
+}
+.oc-rail-item.active{
+  background:linear-gradient(90deg,rgba(103,220,229,.18),rgba(99,139,255,.12))!important;
+}
+.v11-stage.current .n,.v11-stage.current .mark,
+.v11-stages-label,.v11-np-progress b,.v11-fdegree .fd-top span,
+.v11-fdegree .fd-nova i,.v91-nova-terminal i,.v10-le-body code.why{
+  color:var(--accent-cyan)!important;
+}
+.v8-stage-hud b,.v8-lens-nova-foot b,.v9-fn-stat b{
+  color:var(--accent-cyan)!important;
+}
+
+/* ------------------------------------------------ COOL SURFACES */
+.v91-cover-page,.v91-cover-tail,.v91-term .v8-term-index,.v91-oi-inner,
+.v91-switch-item,.v91-switch-all,.v91-oi-card,.v8-choice-btn,
+.v8-shortcuts,.v10-ac-img,.v10-archive-card,.v8-artifact-card,
+.v11-nova-panel,.v11-nova-cue,.v10-load-error,.v91-object-index,
+.v11-final-modal,.v8-settings,.readonly-doc,.locked-view{
+  background:linear-gradient(160deg,var(--panel-primary),var(--bg-secondary))!important;
+  border-color:var(--border-primary)!important;
+}
+.v91-cover-tail{background:var(--bg-primary)!important}
+.v91-term .v8-term-head{background:rgba(13,20,32,.96)!important}
+.v8-stage-hint{background:rgba(13,20,32,.92)!important}
+.v101-tool{background:var(--panel-secondary)!important;border-color:var(--border-primary)!important}
+.v101-tool:hover{background:rgba(103,220,229,.12)!important}
+.v101-tool span,.v101-tool b,.v101-tool small{color:var(--text-muted)!important}
+.v101-tool.on span,.v101-tool.on b,.v101-tool.on small{color:var(--text-interactive)!important}
+.v101-tool-lens{background:linear-gradient(135deg,#14243C,#101A2B)!important}
+.v101-tool-lens span,.v101-tool-lens small{color:var(--accent-cyan)!important}
+.v8-settings-overlay,.v8-index-overlay{background:rgba(8,11,18,.94)!important}
+.v8-idx-item{background:transparent!important}
+.v91-oi-preview{background:var(--bg-tertiary)!important}
+.v91-oi-preview::after{background:linear-gradient(180deg,rgba(103,220,229,.06) 30%,#080B12 100%)!important}
+.v10-ac-img{background:var(--bg-tertiary)!important}
+.v10-ac-crop{background:linear-gradient(transparent,rgba(8,11,18,.58))!important}
+.v10-archive-lead{
+  background:linear-gradient(90deg,rgba(99,139,255,.08),rgba(103,220,229,.05),rgba(163,139,255,.08))!important;
+  border-color:var(--border-primary)!important;
+}
+.v11-apparatus-slice.s2{
+  background:linear-gradient(90deg,transparent,rgba(163,139,255,.5),rgba(103,220,229,.3),transparent)!important;
+}
+.v91-cover-word,.v91-cover-nav .mark{color:var(--text-primary)!important}
+.v91-cover-word2{-webkit-text-stroke-color:rgba(240,244,250,.86)!important}
+.v91-cover-word2 span:last-child{-webkit-text-stroke-color:rgba(240,244,250,.62)!important}
+.v91-cover-enter{color:var(--text-primary)!important}
+.v91-cover-enter:hover{color:var(--text-primary)!important}
+
+/* Final hero and archive outlines remain cyan, not warm. */
+.v10-ac-head b{color:var(--accent-cyan)!important}
+.v10-archive-card.c1 .v10-ac-head b{color:var(--accent-blue)!important}
+.v10-archive-card.c2 .v10-ac-head b{color:var(--accent-cyan)!important}
+.v10-archive-card.c3 .v10-ac-head b{color:var(--accent-purple)!important}
+.v10-archive-card.c4 .v10-ac-head b{color:var(--accent-blue)!important}
+
+/* Keep authored accents readable on top of the unified panels. */
+.v11-cue-text b,.v11-np-head,.v11-cue-primary span,
+.v91-nova-terminal i,.v11-apparatus-index .ai b{color:var(--accent-cyan)!important}
+.v11-fdegree .fd-nova i{color:var(--accent-purple)!important}
